@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CAJERO! — Mercadona Cashier Sim</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="game" width="1280" height="720" aria-label="Checkout simulator"></canvas>
+  <div id="vignette"></div>
+
+  <!-- ══════════ HUD (gameplay) ══════════ -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-card hc-left">
+        <span class="hc-day" id="hud-day">DÍA 1</span>
+        <span class="hc-rank" id="hud-rank">Trainee</span>
+      </div>
+      <div class="hud-card hc-center">
+        <div class="clock-row">
+          <span id="hud-clock">09:00</span>
+          <span class="goal" id="hud-goal">0 / 0 served</span>
+        </div>
+        <div class="bar"><div class="bar-fill green" id="hud-shiftfill"></div></div>
+      </div>
+      <div class="hud-card hc-right">
+        <span class="wallet" id="hud-money">€0.00</span>
+        <span class="mood"><span class="mood-face" id="hud-mood">😊</span><span class="bar mini"><span class="bar-fill" id="hud-satfill"></span></span></span>
+      </div>
+    </div>
+    <div class="hud-bottom">
+      <div id="hud-combo" class="combo-pill hidden">🔥 COMBO ×0</div>
+      <button id="hud-focus" class="focus-btn hidden" title="Slow the belt for a moment">
+        <span class="focus-label">FOCUS</span>
+        <span class="focus-track"><span id="focus-fill"></span></span>
+        <span class="focus-key">SPACE</span>
+      </button>
+      <div class="hint-pill" id="hud-hint">Click items as they reach the green scanner zone</div>
+    </div>
+  </div>
+
+  <!-- ══════════ SCREENS ══════════ -->
+  <main id="screens" class="screens">
+
+    <!-- MENU -->
+    <section id="screen-menu" class="screen menu-screen">
+      <div class="menu-wrap">
+        <header class="menu-head">
+          <div class="kicker">A MERCADONA CASHIER SIMULATOR</div>
+          <h1 class="logo">CAJERO<span>!</span></h1>
+          <p class="tagline">Scan. Smile. Survive the queue.<br/>From checkout n.º 3 to your own empire.</p>
+        </header>
+        <div class="menu-actions">
+          <button id="btn-play" class="btn btn-hero">
+            <span class="btn-label">CLOCK IN</span>
+            <span class="btn-sub" id="btn-play-sub">New career · Día 1</span>
+          </button>
+          <div class="menu-row">
+            <button id="btn-new" class="btn">New game</button>
+            <button id="btn-help" class="btn ghost">How to play</button>
+            <button id="btn-ach" class="btn ghost">Badges</button>
+          </div>
+        </div>
+        <footer class="menu-foot">
+          <span id="menu-stats">Shifts: 0 · Best combo: 0</span>
+          <button id="btn-sound" class="icon-btn" title="Toggle sound">🔊</button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- BRIEFING -->
+    <section id="screen-briefing" class="screen hidden">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow" id="briefing-eyebrow">MERCADONA · CHECKOUT 3</div>
+            <h2 id="briefing-title">Día 1</h2>
+          </div>
+          <div class="coins" id="briefing-money">€0.00</div>
+        </div>
+        <div class="grid-2">
+          <div class="panel job-panel">
+            <div class="panel-label">YOUR SHIFT</div>
+            <div class="job-role" id="briefing-job">Cashier</div>
+            <div class="shift-facts" id="briefing-facts"></div>
+          </div>
+          <div class="panel note-panel">
+            <div class="note-head">
+              <span class="avatar">👩🏽‍💼</span>
+              <div><strong id="briefing-note-name">Carmen</strong><small id="briefing-note-role">Store manager</small></div>
+            </div>
+            <p id="briefing-note"></p>
+          </div>
+        </div>
+        <div class="panel goals-panel" id="briefing-goals"></div>
+        <div class="page-actions">
+          <button id="btn-brief-menu" class="btn ghost">Menu</button>
+          <button id="btn-start-shift" class="btn btn-primary btn-big">CLOCK IN →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULT -->
+    <section id="screen-result" class="screen hidden">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">SHIFT COMPLETE</div>
+            <h2 id="result-title">Día 1 — done!</h2>
+          </div>
+          <div class="stars" id="result-stars">★★★</div>
+        </div>
+        <div class="result-grid" id="result-stats"></div>
+        <div class="panel rank-panel" id="result-rank"></div>
+        <div class="panel shop-panel">
+          <div class="panel-head">
+            <h3>Upgrade corner 🛠️</h3>
+            <div class="coins" id="shop-money">€0.00</div>
+          </div>
+          <div class="upgrade-grid" id="upgrade-list"></div>
+        </div>
+        <div class="page-actions">
+          <button id="btn-result-menu" class="btn ghost">Menu</button>
+          <button id="btn-next-day" class="btn btn-primary btn-big">NEXT DAY →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section id="screen-story" class="screen hidden">
+      <div class="page narrow">
+        <div class="letter" id="story-letter"></div>
+        <div class="choices" id="story-choices"></div>
+      </div>
+    </section>
+
+    <!-- BUSINESS -->
+    <section id="screen-business" class="screen hidden">
+      <div class="page">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">ENTREPRENEUR LIFE · DÍA <span id="biz-day-eyebrow">1</span></div>
+            <h2 id="biz-name">Mi Mercado</h2>
+          </div>
+          <div class="business-wallet">
+            <div class="coins" id="biz-cash">€0</div>
+            <div class="personal" id="biz-personal">Personal: €0.00</div>
+          </div>
+        </div>
+        <div class="biz-stats" id="biz-stats"></div>
+        <div class="grid-2 biz-main">
+          <div class="panel">
+            <div class="panel-head"><h3>Today's playbook</h3><span id="biz-day">Día 1</span></div>
+            <div class="biz-actions" id="biz-actions"></div>
+            <div class="price-row">
+              <label for="biz-price">Prices: <strong id="biz-price-label">normal</strong></label>
+              <input type="range" id="biz-price" min="0.85" max="1.25" step="0.01" value="1" />
+            </div>
+            <div class="biz-buttons">
+              <button id="btn-open-store" class="btn btn-primary btn-big">OPEN THE STORE ▶</button>
+              <button id="btn-work-shift" class="btn ghost">Work a till shift</button>
+            </div>
+            <div class="biz-vision" id="biz-vision"></div>
+          </div>
+          <div class="panel report">
+            <div class="panel-head"><h3>Store diary</h3><span class="diary-tag">📓</span></div>
+            <div id="biz-report" class="biz-report"></div>
+            <div id="biz-event" class="biz-event hidden"></div>
+          </div>
+        </div>
+        <div class="page-actions">
+          <button id="btn-biz-menu" class="btn ghost">Menu</button>
+          <button id="btn-biz-ending" class="btn hidden">Sign the empire papers ✒️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ENDING -->
+    <section id="screen-ending" class="screen hidden">
+      <div class="page narrow ending">
+        <div class="eyebrow" id="ending-eyebrow">THE END</div>
+        <h1 id="ending-title">Retail Legend</h1>
+        <p id="ending-text"></p>
+        <div class="ending-stats" id="ending-stats"></div>
+        <div class="page-actions centered">
+          <button id="btn-ending-menu" class="btn ghost">Menu</button>
+          <button id="btn-ending-continue" class="btn">Keep playing</button>
+          <button id="btn-ending-again" class="btn btn-primary">New game +</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════ PAYMENT OVERLAY ══════════ -->
+  <div id="payment" class="payment hidden">
+    <div class="payment-box">
+      <div class="pay-top" id="pay-top"></div>
+      <div id="pay-body"></div>
+      <div class="pay-timer"><div id="pay-timer-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ══════════ MODAL ══════════ -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box" id="modal-box"></div>
+  </div>
+
+  <div id="toasts"></div>
+</div>
+
+<script src="js/core.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/render.js"></script>
+<script src="js/checkout.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/business.js"></script>
+</body>
+</html>

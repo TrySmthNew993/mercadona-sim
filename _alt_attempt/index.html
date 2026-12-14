@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#064737">
+  <meta name="description" content="Mercadona: Turno de Caja — a fan-made supermarket cashier career simulator. Scan, charge, get promoted, or open your own corner shop.">
+  <title>Mercadona: Turno de Caja — Cashier Career Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="title.css">
+  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="shift.css">
+  <link rel="stylesheet" href="overlays.css">
+  <link rel="stylesheet" href="responsive.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="app">
+    <header id="appHeader" class="app-header hidden">
+      <button class="brand-mini" id="brandHomeBtn" type="button" aria-label="Back to the staff room">
+        <span class="brand-mini-mark">M</span>
+        <span class="brand-mini-text">Mercadona<small>Turno de caja</small></span>
+      </button>
+      <div class="header-career">
+        <div class="header-day"><span>DAY</span><strong id="headerDay">1</strong></div>
+        <div class="header-rank">
+          <div class="header-rank-top"><span id="headerRank">Cajero en Prácticas</span><span id="headerLevel">LV. 1</span></div>
+          <div class="xp-mini"><i id="headerXpFill"></i></div>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="wallet-pill">
+          <span class="wallet-dot">€</span>
+          <span class="wallet-copy"><small>WALLET</small><strong id="headerMoney">€0.00</strong></span>
+        </div>
+        <button class="round-btn" id="btnSoundHeader" type="button" aria-label="Toggle sound" title="Toggle sound">🔊</button>
+        <button class="round-btn" id="btnHelpHeader" type="button" aria-label="How to play" title="How to play">?</button>
+      </div>
+    </header>
+
+    <main id="appMain">
+      <!-- ============================== TITLE ============================== -->
+      <section id="screen-title" class="screen title-screen">
+        <div class="title-backdrop" aria-hidden="true">
+          <span class="doodle doodle-a">🍊</span>
+          <span class="doodle doodle-b">🥖</span>
+          <span class="doodle doodle-c">🧃</span>
+          <span class="doodle doodle-d">🥛</span>
+          <span class="doodle doodle-e">🫒</span>
+          <span class="doodle doodle-f">🍫</span>
+          <span class="big-ring"></span>
+          <span class="big-ring ring-two"></span>
+        </div>
+
+        <nav class="title-nav">
+          <div class="title-brand">
+            <span class="brand-mini-mark light">M</span>
+            <span class="title-brand-copy">Mercadona<small>Turno de caja</small></span>
+          </div>
+          <div class="title-nav-right">
+            <span class="fan-flag">Fan-made · Unofficial</span>
+            <button class="ghost-link" id="btnHelpTitle" type="button">How to play</button>
+          </div>
+        </nav>
+
+        <div class="title-hero">
+          <div class="title-copy">
+            <p class="hero-kicker"><span class="kicker-dot"></span> A supermarket career simulator</p>
+            <h1 class="hero-logo">
+              <span class="hero-logo-word">Mercadona</span>
+              <span class="hero-sticker">la caja<span>★</span></span>
+            </h1>
+            <p class="hero-sub">Scan the weekly shop. Keep the queue smiling.<br>Then decide: <em>climb the company</em> — or <em>build your own place.</em></p>
+
+            <div class="hero-actions">
+              <button class="btn btn-cream hero-main-btn" id="btnPrimaryStart" type="button">
+                <span id="btnPrimaryLabel">Clock in</span>
+                <span class="btn-arrow">→</span>
+              </button>
+              <button class="btn btn-outline-light hidden" id="btnNewCareerTitle" type="button">New career</button>
+            </div>
+
+            <div class="hero-mini-stats">
+              <div><strong id="titleShiftStat">0</strong><span>shifts worked</span></div>
+              <div><strong id="titleMoneyStat">€0</strong><span>saved up</span></div>
+              <div><strong id="titleRankStat">Trainee</strong><span>current rank</span></div>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-hidden="true">
+            <div class="demo-scene">
+              <div class="demo-sign">
+                <span class="demo-sign-main">Mercadona</span>
+                <span class="demo-sign-sub">CAJA 03 · ABIERTA</span>
+              </div>
+              <div class="demo-customer">
+                <div class="demo-bubble">¿Me lo pone en bolsa?</div>
+                <div class="demo-face">👩🏽‍🦱</div>
+                <div class="demo-name">Lucía · regular</div>
+                <div class="demo-patience"><i></i></div>
+              </div>
+              <div class="demo-belt">
+                <div class="demo-belt-items">
+                  <span class="demo-product p1">🥛</span>
+                  <span class="demo-product p2">🍞</span>
+                  <span class="demo-product p3">🍫</span>
+                  <span class="demo-product p4">🫒</span>
+                </div>
+                <div class="demo-scanner"><i></i><span>BEEP</span></div>
+              </div>
+              <div class="demo-receipt">
+                <div class="demo-receipt-head">CAJA 03 <span>18:42</span></div>
+                <div><span>Leche Hacendado</span><span>1,09</span></div>
+                <div><span>Pan de molde</span><span>1,45</span></div>
+                <div><span>Chocolate</span><span>1,35</span></div>
+                <div class="demo-receipt-total"><span>TOTAL</span><strong>€3.89</strong></div>
+              </div>
+              <div class="demo-combo">COMBO <strong>x4</strong></div>
+              <div class="demo-tip">+€2.40 tip</div>
+            </div>
+            <div class="floating-ticket ticket-a">SCAN →</div>
+            <div class="floating-ticket ticket-b">SMILE ★</div>
+            <div class="hero-star">★</div>
+          </div>
+        </div>
+
+        <div class="title-steps">
+          <article>
+            <span class="step-number">01</span>
+            <div><strong>Work the belt</strong><p>Tap products to scan, build combos and keep each customer's patience alive.</p></div>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <div><strong>Earn the promotion</strong><p>Get paid, upgrade your till and climb from trainee to store boss.</p></div>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <div><strong>Choose your ending</strong><p>Take the Mercadona ladder — or use your savings to open a shop of your own.</p></div>
+          </article>
+        </div>
+
+        <footer class="title-footer">
+          <span>Hecho con cariño y bolsas de plástico · Not affiliated with Mercadona</span>
+          <button class="footer-link" id="btnResetFromTitle" type="button">Reset save</button>
+        </footer>
+      </section>
+
+      <!-- ============================== HUB ============================== -->
+      <section id="screen-hub" class="screen hub-screen hidden">
+        <div class="hub-wrap">
+          <div class="hub-heading">
+            <div class="hub-greeting">
+              <p class="eyebrow" id="hubEyebrow">DAY 1 · MORNING SHIFT</p>
+              <h1 id="hubGreeting">Buenos días, Alex.</h1>
+              <p class="hub-sub" id="hubSub">The doors are open. The belt is waiting.</p>
+            </div>
+            <div class="hub-heading-stats">
+              <div class="rating-pill">
+                <div class="rating-stars" id="hubStars">★★★★☆</div>
+                <div><strong id="hubRating">4.2</strong><span>store rating</span></div>
+              </div>
+              <div class="last-shift-pill" id="lastShiftPill">
+                <span>LAST SHIFT</span>
+                <strong id="lastShiftValue">No shifts yet</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="branch-banner hidden" id="branchBanner">
+            <div class="branch-banner-icon">✉️</div>
+            <div>
+              <strong>There's an envelope with your name on it.</strong>
+              <p>Four shifts in. Carmen wants to talk about your future. <em>The real one.</em></p>
+            </div>
+            <button class="btn btn-dark compact" id="branchBannerBtn" type="button">Read the offer</button>
+          </div>
+
+          <div class="hub-grid">
+            <div class="hub-main">
+              <article class="shift-card" id="shiftCard">
+                <div class="shift-card-top">
+                  <span class="card-label">NEXT SHIFT</span>
+                  <span class="shift-type-pill" id="shiftTypePill">Checkout</span>
+                </div>
+                <div class="shift-card-body">
+                  <div class="shift-card-copy">
+                    <h2 id="shiftCardTitle">Monday morning rush</h2>
+                    <p id="shiftCardDesc">A steady stream of weekly shops. A good day to find your rhythm.</p>
+                    <ul class="goal-list" id="shiftGoals"></ul>
+                  </div>
+                  <div class="queue-preview" id="queuePreview"></div>
+                </div>
+                <div class="shift-card-footer">
+                  <div class="shift-meta">
+                    <span id="shiftMetaCustomers">4 customers</span>
+                    <span class="meta-dot"></span>
+                    <span id="shiftMetaOffer">Offer: Olives −20%</span>
+                  </div>
+                  <button class="btn btn-cream compact" id="startShiftBtn" type="button">Start shift <span>→</span></button>
+                </div>
+                <div class="shift-card-sun" aria-hidden="true"></div>
+                <div class="shift-card-stripes" aria-hidden="true"></div>
+              </article>
+
+              <article class="owner-strip hidden" id="ownerStrip">
+                <div class="owner-strip-main">
+                  <span class="owner-strip-label">YOUR SHOP · <span id="ownerStripName">La Esquina</span></span>
+                  <h3>Run it your way.</h3>
+                  <p>Set your price markup, restock your team and keep every cent your corner makes.</p>
+                </div>
+                <div class="owner-strip-stats">
+                  <div><span>DAILY MARKUP</span><strong id="ownerStripMarkup">+10%</strong></div>
+                  <div><span>HELPER</span><strong id="ownerStripHelper">None</strong></div>
+                </div>
+                <button class="btn btn-dark compact" id="manageShopBtn" type="button">Manage shop</button>
+              </article>
+
+              <div class="hub-lower-grid">
+                <article class="notice-card">
+                  <div class="tape" aria-hidden="true"></div>
+                  <span class="card-label dark">ON THE NOTICEBOARD</span>
+                  <div class="notice-heading"><span id="noticeIcon">📝</span><h3 id="noticeTitle">A note from Carmen</h3></div>
+                  <p id="noticeText">“The scanner beeps, you smile. That's the whole job. The rest is confidence.”</p>
+                  <span class="notice-signature" id="noticeSignature">— Carmen, store manager</span>
+                  <div class="notice-today" id="noticeToday"><span>Today's offer</span><strong>🫒 Olives −20%</strong></div>
+                </article>
+                <article class="tip-card">
+                  <span class="card-label dark">CASHIER'S HANDBOOK</span>
+                  <h3 id="handbookTitle">Build a combo</h3>
+                  <p id="handbookText">Scan items quickly, one after another. A hot combo means better tips and a happier queue. Never rush the eggs.</p>
+                  <div class="handbook-key"><span>SPACE</span> scans the next item <span>ENTER</span> charges</div>
+                </article>
+              </div>
+            </div>
+
+            <aside class="hub-side">
+              <article class="side-card career-card" id="careerCard">
+                <div class="card-head">
+                  <div>
+                    <span class="card-label dark">YOUR CAREER</span>
+                    <h3 id="careerCardTitle">The ladder</h3>
+                  </div>
+                  <div class="rank-medal" id="rankMedal">M</div>
+                </div>
+                <div class="career-rank-row">
+                  <div>
+                    <small id="careerKicker">CURRENT POSITION</small>
+                    <strong id="careerTitle">Cajero en Prácticas</strong>
+                  </div>
+                  <span class="level-badge" id="careerLevel">LV. 1</span>
+                </div>
+                <div class="xp-bar"><i id="hubXpFill"></i></div>
+                <div class="xp-labels"><span id="xpCurrent">0 XP</span><span id="xpNext">140 XP to Cajero</span></div>
+                <div class="career-paths" id="careerPaths"></div>
+                <button class="text-link" id="careerBtn" type="button">View career path <span>→</span></button>
+              </article>
+
+              <article class="side-card upgrades-card">
+                <div class="card-head">
+                  <div>
+                    <span class="card-label dark">CHECKOUT KIT</span>
+                    <h3>Spend your tips</h3>
+                  </div>
+                  <div class="mini-wallet"><span>€</span><strong id="upgradeMoney">0.00</strong></div>
+                </div>
+                <div class="upgrade-grid" id="upgradeGrid"></div>
+                <p class="side-footnote">One-time upgrades. They come with you if you leave the company.</p>
+              </article>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== SHIFT ============================== -->
+      <section id="screen-shift" class="screen shift-screen hidden">
+        <div class="shift-inner">
+          <div class="shift-top">
+            <div class="shift-progress-wrap">
+              <span class="card-label">SHIFT LIVE</span>
+              <div class="shift-dots" id="shiftDots"></div>
+            </div>
+            <div class="shift-middle">
+              <div class="customer-counter" id="customerCounter">Customer 1 of 4</div>
+              <div class="combo-pill" id="comboPill"><span>COMBO</span><strong id="comboValue">x1</strong></div>
+            </div>
+            <div class="shift-actions">
+              <div class="shift-sales"><span>SHIFT SALES</span><strong id="shiftSales">€0.00</strong></div>
+              <button class="round-btn dark" id="pauseBtn" type="button" aria-label="Pause shift">❚❚</button>
+            </div>
+          </div>
+
+          <div class="checkout-scene">
+            <section class="customer-panel">
+              <div class="panel-topline">
+                <span class="scene-label">CAJA 03</span>
+                <div class="queue-row" id="queueRow"></div>
+              </div>
+              <div class="customer-stage">
+                <div class="speech-bubble" id="speechBubble">“¡Hola! ¿Qué tal?”</div>
+                <div class="customer-avatar-wrap">
+                  <div class="avatar-halo"></div>
+                  <div class="customer-avatar" id="customerAvatar">👩🏽</div>
+                  <div class="customer-mood" id="customerMood">🙂</div>
+                </div>
+                <h2 class="customer-name" id="customerName">Lucía</h2>
+                <div class="customer-tags" id="customerTags"><span>Regular</span><span>💳 Card</span></div>
+                <div class="patience-block">
+                  <div class="patience-top"><span>PATIENCE</span><strong id="patiencePct">100%</strong></div>
+                  <div class="patience-track"><div class="patience-fill" id="patienceFill"></div></div>
+                </div>
+                <p class="customer-say" id="customerSay">"Take your time, cariño."</p>
+              </div>
+              <div class="scene-floor-note" id="sceneNote">Tap an item on the belt to scan it.</div>
+            </section>
+
+            <section class="belt-panel">
+              <div class="belt-head">
+                <span class="scene-label">THE BELT</span>
+                <span class="items-left-label" id="itemCountLabel">5 items</span>
+              </div>
+              <div class="belt-track" id="beltTrack">
+                <div class="scanner-rig" aria-hidden="true">
+                  <span class="scanner-label">SCAN</span>
+                  <div class="scanner-head"><i></i></div>
+                  <div class="scanner-ray"></div>
+                </div>
+                <div class="belt-items" id="beltItems"></div>
+                <div class="scan-feedback" id="scanFeedback"></div>
+              </div>
+              <div class="belt-bottom">
+                <div class="bag-meter">
+                  <span class="bag-icon">🛍️</span>
+                  <span><strong id="bagCount">0</strong> scanned</span>
+                </div>
+                <div class="helper-pill hidden" id="helperPill"><span id="helperAvatar">👨🏻‍🦱</span><span id="helperText">Paco is helping</span></div>
+                <div class="key-hint"><span>SPACE</span> scan next</div>
+              </div>
+            </section>
+
+            <aside class="register-panel">
+              <div class="register-header">
+                <span class="scene-label">REGISTER</span>
+                <span class="pay-method" id="payMethod"><span>💳</span> Card</span>
+              </div>
+              <div class="receipt">
+                <div class="receipt-brand">MERCADONA <span>CAJA 03</span></div>
+                <div class="receipt-meta"><span id="receiptCashier">Cashier: Alex</span><span id="receiptTime">--:--</span></div>
+                <div class="receipt-lines" id="receiptLines">
+                  <p class="empty-receipt">Scan the first product...</p>
+                </div>
+                <div class="receipt-totals">
+                  <div><span>Items</span><span id="receiptCount">0</span></div>
+                  <div><span>Discounts</span><span id="receiptDiscount">−€0.00</span></div>
+                  <div class="receipt-total"><span>TOTAL</span><strong id="receiptTotal">€0.00</strong></div>
+                </div>
+                <div class="receipt-barcode" aria-hidden="true"><span></span></div>
+              </div>
+              <div class="register-action" id="registerAction">
+                <button class="charge-btn" id="chargeBtn" type="button" disabled>
+                  <span>CHARGE</span>
+                  <strong id="chargeTotal">€0.00</strong>
+                </button>
+                <p class="register-hint" id="registerHint">Scan all items to charge.</p>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal-root" id="modalRoot" aria-hidden="true"></div>
+    <div class="toast-root" id="toastRoot" aria-live="polite"></div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
